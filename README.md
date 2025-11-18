@@ -1,73 +1,41 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo_text.svg" width="320" alt="Nest Logo" /></a>
-</p>
+## Nest Store Application
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+### Project Overview
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The Nest Store is a full-stack web application designed to allow users to browse products, manage a shopping cart, and place orders. The application includes both customer-facing features and an administrative panel for product management.
 
-## Description
+### Technology Stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| Backend/API | NestJS (Node.js) | Server-side logic, API endpoints, business logic. |
+| Database | MySQL | Persistent storage for users, products, and orders. |
+| Frontend UI | Bootstrap (CSS Framework) | Responsive styling and layout utility. |
+| Templating | Handlebars (HBS) | Dynamic HTML generation on the server. |
 
-## Installation
+### Application Scope (Pages and Features)
 
-```bash
-$ npm install
-```
+| Page | Features | Access Level |
+| :--- | :--- | :--- |
+| Home | Displays a welcome message and promotional images. | Public |
+| About | Provides information regarding the store and the development team. | Public |
+| Products | Lists all available products. Clicking a product displays its detailed information. | Public |
+| Cart | Displays the list of selected products and calculates the total price. Allows users to remove products and finalize purchases. | User (Requires Login) |
+| Login | Form for existing users to authenticate. | Public |
+| Register | Form for new users to create an account. | Public |
+| My Orders | Displays the purchase history (all orders placed by the logged-in user). | User (Requires Login) |
+| Admin Panel | Contains full CRUD (Create, Read, Update, Delete) functionality for managing the store's product catalog. | Admin Only |
 
-## Running the app
+### Conceptual Data Model
 
-```bash
-# development
-$ npm run start
+The core logic of the application revolves around the interaction between four main conceptual entities: User, Product, Order, and Item.
 
-# watch mode
-$ npm run start:dev
+### Class Definitions
 
-# production mode
-$ npm run start:prod
-```
+- **User:** Represents the customer. Attributes include `id`, `name`, `email`, and `password`. Users place `Orders`.
 
-## Test
+- **Product:** Represents an item available for sale. Attributes include `id`, `name`, `description`, and `image`.
 
-```bash
-# unit tests
-$ npm run test
+- **Order:** Represents a successful transaction placed by a `User`. An `Order` is composed of one or more `Items`.
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
+- **Item:** Represents a specific line item within an `Order`, linking the `Order` to a specific `Product` and storing the quantity/price at the time of purchase.
